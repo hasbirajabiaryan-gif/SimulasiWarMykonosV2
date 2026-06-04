@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MYEGO WAR SIMULATOR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- BACKGROUND GLOW -->
+
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="header-left">
+
+<h2>MYKONOS</h2>
+
+<span>Official Store</span>
+
+</div>
+
+<div class="header-right">
+
+<div class="live-badge">
+
+🔥 LIVE
+
+</div>
+
+</div>
+
+</header>
+
+<!-- MAIN -->
+
+<main>
+
+<!-- PRODUCT -->
+
+<section class="product-card">
+
+<div class="image-wrapper">
+
+<img
+src="myego.png"
+alt="MyEgo"
+class="product-image"
+>
+
+<div class="flash-sale">
+
+🔥 FLASH SALE
+
+</div>
+
+</div>
+
+<div class="product-content">
+
+<h1 class="product-title">
+
+Mykonos MyEgo Extrait De Parfum
+
+</h1>
+
+<p class="subtitle">
+
+Alter Ego Collaboration Edition
+
+</p>
+
+<!-- VARIAN -->
+
+<div class="variant-section">
+
+<h3>Pilih Varian</h3>
+
+<div class="variant-container">
+
+<button
+class="variant-btn"
+data-variant="50ML"
+>
+
+50ML
+
+</button>
+
+<button
+class="variant-btn"
+data-variant="100ML"
+>
+
+100ML
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PRICE -->
+
+<div class="price-card">
+
+<div class="old-price">
+
+Rp360.000
+
+</div>
+
+<div class="discount-row">
+
+<span class="discount-tag">
+
+DISKON PRODUK
+
+</span>
+
+<span class="discount-value">
+
+-Rp130.000
+
+</span>
+
+</div>
+
+<div class="discount-row">
+
+<span class="voucher-tag">
+
+VOUCHER
+
+</span>
+
+<span class="discount-value">
+
+-Rp15.000
+
+</span>
+
+</div>
+
+<div class="final-price">
+
+Rp215.000
+
+</div>
+
+</div>
+
+<!-- STOCK -->
+
+<div class="stock-card">
+
+<div class="stock-title">
+
+STOK TERSISA
+
+</div>
+
+<div id="stockCounter">
+
+10000
+
+</div>
+
+</div>
+
+<!-- COUNTDOWN -->
+
+<div class="countdown-card">
+
+<div class="countdown-title">
+
+WAR DIMULAI DALAM
+
+</div>
+
+<div id="countdown">
+
+00:02
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<button id="buyBtn">
+
+BELI SEKARANG
+
+</button>
+
+</div>
+
+</section>
+
+<!-- CHECKOUT -->
+
+<section
+class="checkout-card"
+id="checkoutSection"
+>
+
+<div class="checkout-header">
+
+<h2>
+
+Checkout
+
+</h2>
+
+</div>
+
+<div class="checkout-box">
+
+📍 Alamat Sudah Dipilih
+
+</div>
+
+<div class="checkout-box">
+
+🚚 Kurir Reguler
+
+</div>
+
+<div class="checkout-box">
+
+🎟 Voucher Aktif
+
+</div>
+
+<h3 class="payment-title">
+
+Metode Pembayaran
+
+</h3>
+
+<p class="payment-note">
+
+Scroll ke bawah dan pilih
+Virtual Account BCA
+
+</p>
+
+<div class="payment-list">
+
+<div class="payment-item">
+DANA
+</div>
+
+<div class="payment-item">
+GoPay
+</div>
+
+<div class="payment-item">
+ShopeePay
+</div>
+
+<div class="payment-item">
+OVO
+</div>
+
+<div class="payment-item">
+QRIS
+</div>
+
+<div class="payment-item">
+VA Mandiri
+</div>
+
+<div class="payment-item">
+VA BRI
+</div>
+
+<div class="payment-item">
+VA BNI
+</div>
+
+<div
+class="payment-item bca-payment"
+id="bcaPayment"
+>
+
+🏦 Virtual Account BCA
+
+</div>
+
+</div>
+
+<button
+id="checkoutBtn"
+disabled
+>
+
+BAYAR SEKARANG
+
+</button>
+
+</section>
+
+<!-- SUCCESS RESULT -->
+
+<section
+class="result-card"
+id="resultCard"
+>
+
+<div id="resultContent">
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FAIL POPUP -->
+
+<div id="failOverlay">
+
+<div id="failPopup">
+
+<div class="fail-icon">
+
+❌
+
+</div>
+
+<h2>
+
+Kamu Gagal
+
+</h2>
+
+<p>
+
+Stock habis,
+kamu terlalu lambat.
+
+</p>
+
+<button id="retryBtn">
+
+COBA LAGI!
+
+</button>
+
+</div>
+
+</div>
+
+<!-- SUCCESS POPUP -->
+
+<div id="successOverlay">
+
+<div id="successPopup">
+
+<div class="success-icon">
+
+✅
+
+</div>
+
+<h2>
+
+BERHASIL WAR
+
+</h2>
+
+<p id="successText">
+
+</p>
+
+<button id="successBtn">
+
+MANTAP!
+
+</button>
+
+</div>
+
+</div>
+
+<!-- CONFETTI -->
+
+<div id="confettiContainer"></div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-text">
+
+MYEGO WAR SIMULATOR
+
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
